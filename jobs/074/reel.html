@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+*{box-sizing:border-box;font-family:Pretendard,'Noto Sans KR',sans-serif;word-break:keep-all}
+#reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+#s0,#c0{opacity:1}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 46%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.75) 100%)}
+.top{position:absolute;top:150px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;z-index:8}
+.badge{background:#4DA3FF;color:#111;font-weight:900;font-size:42px;padding:14px 30px;border-radius:999px;letter-spacing:-1px}
+.brand{color:#fff;opacity:.85;font-weight:700;font-size:30px}
+.cap{position:absolute;left:56px;right:56px;top:1140px;text-align:center;color:#fff;font-weight:900;font-size:96px;line-height:1.15;letter-spacing:-3px;opacity:0;z-index:9;text-shadow:0 0 18px rgba(0,0,0,.9),0 4px 0 rgba(0,0,0,.85),0 -2px 0 rgba(0,0,0,.6)}
+.cap.sm{font-size:80px}
+.y{color:#4DA3FF}
+.ov{position:absolute;opacity:0;z-index:7}
+#next{left:80px;right:80px;top:430px;background:#FBF6EC;border-radius:40px;padding:46px 50px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+#next .k{display:inline-block;background:#1A1A1A;color:#4DA3FF;font-weight:900;font-size:36px;padding:10px 24px;border-radius:999px}
+#next .t{font-weight:900;font-size:78px;color:#1A1A1A;letter-spacing:-3px;line-height:1.2;margin-top:22px}
+#next .t span{background:linear-gradient(180deg,transparent 58%,#4DA3FF 58%)}
+#prof{left:80px;right:80px;top:720px;background:#FFFFFF;border-radius:44px;padding:48px 50px 50px;box-shadow:0 24px 70px rgba(0,0,0,.6);z-index:8}
+#prof .row{display:flex;align-items:center;gap:36px}
+#prof .av{position:relative;flex:0 0 190px;height:190px;border-radius:50%;padding:8px;background:conic-gradient(#4DA3FF,#BFE0FF,#4DA3FF)}
+#prof .av div{width:100%;height:100%;border-radius:50%;background:#1A1A1A;border:8px solid #fff;display:flex;align-items:center;justify-content:center;color:#4DA3FF;font-weight:900;font-size:58px;letter-spacing:-2px}
+#prof .nm{font-weight:900;font-size:56px;color:#1A1A1A;letter-spacing:-2px;line-height:1.2}
+#prof .bio{font-weight:600;font-size:36px;color:#8A8274;margin-top:10px;letter-spacing:-1px}
+#prof .fbtn{position:relative;margin-top:40px;height:120px;border-radius:26px;background:#3D7BFF;color:#fff;font-weight:900;font-size:58px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px;overflow:hidden}
+#prof .fbtn .on{position:absolute;inset:0;background:#EFEFEF;color:#1A1A1A;display:flex;align-items:center;justify-content:center;opacity:0}
+#tap{position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff;box-shadow:0 0 0 10px rgba(77,163,255,.55),0 10px 30px rgba(0,0,0,.5);opacity:0;z-index:10;left:0;top:0}
+.ring{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;border:8px solid #4DA3FF;opacity:0;z-index:10}
+.heart{position:absolute;font-size:80px;color:#4DA3FF;opacity:0;z-index:10;font-weight:900;text-shadow:0 4px 14px rgba(0,0,0,.5)}
+.endc{top:1270px}
+.big{left:0;right:0;top:470px;text-align:center}
+.big .n{display:inline-block;background:#4DA3FF;color:#111;font-weight:900;font-size:210px;padding:4px 50px;border-radius:36px;letter-spacing:-8px}
+.big .n.s{font-size:150px;letter-spacing:-6px}
+.big .l{display:block;margin-top:24px;color:#fff;font-weight:900;font-size:64px;letter-spacing:-2px;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+#hook{left:60px;right:60px;top:300px;text-align:center;opacity:1;z-index:8}
+#hook .a{display:inline-block;background:rgba(0,0,0,.62);color:#fff;font-weight:900;font-size:62px;line-height:1.25;padding:22px 40px;border-radius:30px;letter-spacing:-2px}
+#hook .a b{color:#4DA3FF}
+.tint{position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
+#cool{background:linear-gradient(180deg,rgba(77,163,255,.35),rgba(5,25,60,.55))}
+#stamp{left:0;right:0;top:520px;text-align:center}
+#stamp span{display:inline-block;border:10px solid #E8664D;color:#E8664D;background:rgba(255,255,255,.9);font-weight:900;font-size:110px;padding:10px 46px;border-radius:30px;letter-spacing:-4px;transform:rotate(-8deg)}
+#obs{left:80px;right:80px;top:440px;background:#FBF6EC;border-radius:36px;padding:44px 50px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center}
+#obs .t{font-weight:900;font-size:64px;color:#1A1A1A;letter-spacing:-2px;line-height:1.3}
+#obs .t span{background:linear-gradient(180deg,transparent 58%,#4DA3FF 58%)}
+#obs .s{font-weight:700;font-size:40px;color:#8A8274;margin-top:16px}
+.scene.pl{background:radial-gradient(circle at 50% 40%,#123A66 0%,#061427 70%)}
+#obs .g{display:flex;gap:20px;justify-content:center;margin-top:24px}#obs .g div{background:#1A1A1A;color:#4DA3FF;font-weight:900;font-size:44px;padding:14px 26px;border-radius:20px}
+#vs{left:80px;right:80px;top:560px;display:flex;gap:28px}
+#vs div{flex:1;background:#FBF6EC;border-radius:34px;padding:30px 0;text-align:center;font-weight:900;font-size:60px;color:#1A1A1A;letter-spacing:-2px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#vs div small{display:block;font-size:36px;color:#8A8274;font-weight:700;margin-top:6px}
+#vs div.on{background:#1A1A1A;color:#4DA3FF}#vs div.on small{color:#CFC6B4}
+#sw{left:80px;right:80px;top:470px;display:flex;flex-direction:column;gap:26px}
+#sw div{background:#FBF6EC;border-radius:34px;padding:34px 44px;font-weight:900;font-size:66px;color:#1A1A1A;letter-spacing:-2px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#sw div.x{color:#8A8274;text-decoration:line-through;text-decoration-color:#E8664D;text-decoration-thickness:8px}
+#sw div.o{background:#1A1A1A;color:#fff}#sw div.o span{color:#4DA3FF}
+#bars{left:160px;right:160px;top:420px;height:560px;display:flex;align-items:flex-end;gap:60px}
+#bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+#bars .bar{width:100%;border-radius:24px 24px 0 0;background:#FBF6EC;transform-origin:50% 100%}
+#bars .b.on .bar{background:#4DA3FF}
+#bars .l{margin-top:18px;color:#fff;font-weight:900;font-size:50px;text-shadow:0 4px 16px rgba(0,0,0,.8)}
+.cal{left:60px;right:60px;top:500px;background:#FBF6EC;border-radius:36px;padding:36px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cal .h{font-weight:900;font-size:52px;color:#1A1A1A;text-align:center;margin-bottom:24px;letter-spacing:-2px}
+.cal .d{display:flex;gap:12px}
+.cal .d div{flex:1;background:#fff;border-radius:20px;padding:20px 0;text-align:center;box-shadow:0 2px 0 #EDE4D3;font-weight:800;font-size:40px;color:#8A8274}
+.cal .d div b{display:block;font-size:56px;font-weight:900;color:#CFC6B4;margin-top:8px}
+.cal .d div.on{background:#1A1A1A;color:#CFC6B4}.cal .d div.on b{color:#4DA3FF}
+#share{left:60px;right:60px;top:300px;text-align:center}
+#share span{display:inline-block;background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:46px;padding:16px 32px;border-radius:24px;letter-spacing:-1px}
+#obs .g{flex-direction:column;align-items:center}
+</style></head><body>
+<main id="reel" data-composition-id="r074" data-width="1080" data-height="1920" data-duration="46.4">
+<div class="scene" id="s0"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-03.jpg" style="object-position:50% 50%"><div class="shade"></div></div>
+<div class="scene" id="s1"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-06.jpg" style="object-position:50% 45%"><div class="shade"></div></div>
+<div class="scene" id="s2"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-04.jpg" style="object-position:40% 50%"><div class="shade"></div></div>
+<div class="scene" id="s3"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-01.jpg" style="object-position:50% 50%"><div class="shade"></div></div>
+<div class="scene pl" id="s4"></div>
+<div class="scene" id="s5"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-05.jpg" style="object-position:50% 55%"><div class="shade"></div></div>
+<div class="scene" id="s6"><img src="https://pypl4325.github.io/anon-media/bank/ib133.jpg" style="object-position:35% 40%"><div class="shade"></div></div>
+<div class="scene pl" id="s7"></div>
+<div class="scene" id="s8"><img src="https://pypl4325.github.io/anon-media/bank/ph-grip-01.jpg" style="object-position:50% 50%"><div class="shade"></div></div>
+<div class="scene" id="s9"><img src="https://pypl4325.github.io/anon-media/bank/ib025.jpg" style="object-position:50% 45%"><div class="shade"></div></div>
+<div class="scene" id="s10"><img src="https://pypl4325.github.io/anon-media/bank/ph-run-04.jpg" style="object-position:60% 40%"><div class="shade"></div></div>
+<div class="scene" id="s11"><img src="https://pypl4325.github.io/anon-media/bank/ph-gym-03.jpg" style="object-position:50% 45%"><div class="shade"></div></div>
+<div class="tint" id="cool"></div>
+<div class="top"><div class="badge">근육 상식 12</div><div class="brand">안온 단백질 연구소</div></div>
+<div class="ov" id="hook"><div class="a">주 1번 vs 주 3번,<br><b>근육 차이 거의 없었어요</b></div></div>
+<div class="ov" id="vs"><div>주 1번<small>몰아서</small></div><div class="on">주 3번<small>나눠서</small></div></div>
+<div class="ov big" id="n1"><div class="n">16개</div><span class="l">운동량 맞춘 시험</span></div>
+<div class="ov big" id="n2"><div class="n s">380명</div><span class="l">주 1·2·3번 비교 · 6~12주</span></div>
+<div class="ov" id="sw"><div class="x">몇 번 갔나</div><div class="o">일주일 <span>총 세트</span></div></div>
+<div class="ov" id="bars"><div class="b"><div class="bar" style="height:180px"></div><div class="l">세트 적게</div></div><div class="b on"><div class="bar" style="height:420px"></div><div class="l">세트 많이</div></div></div>
+<div class="ov big" id="n3"><div class="n s">9세트</div><span class="l">하체 일주일 예시</span></div>
+<div class="ov cal" id="cal1"><div class="h">주 1번 · 몰아서</div><div class="d"><div>월<b>·</b></div><div>화<b>·</b></div><div>수<b>·</b></div><div>목<b>·</b></div><div>금<b>·</b></div><div class="on">토<b>9</b></div><div>일<b>·</b></div></div></div>
+<div class="ov cal" id="cal2"><div class="h">주 3번 · 나눠서</div><div class="d"><div class="on">월<b>3</b></div><div>화<b>·</b></div><div class="on">수<b>3</b></div><div>목<b>·</b></div><div class="on">금<b>3</b></div><div>토<b>·</b></div><div>일<b>·</b></div></div></div>
+<div class="ov" id="stamp"><span>심사 전</span></div>
+<div class="ov big" id="n4"><div class="n s">−5.9%</div><span class="l">2주에 1번 · 허벅지 근육 단면적</span></div>
+<div class="ov" id="obs"><div class="t">바쁜 주엔 <span>이것만</span></div><div class="g"><div>① 세트 수 먼저 정하기</div><div>② 주 1번은 지키기</div></div></div>
+<div class="ov" id="share"><span>👉 주말에만 운동하는 친구에게 보내 주세요</span></div>
+<div class="ov" id="next"><div class="k">팔로우하면</div><div class="t"><span>운동 근거</span>,<br>매일 하나씩 읽어 드려요</div></div>
+<div class="ov" id="prof"><div class="row"><div class="av"><div>안온</div></div><div><div class="nm">안온 단백질 연구소</div><div class="bio">장 볼 때 쓰는 성분 정보</div></div></div><div class="fbtn">+ 팔로우<div class="on">팔로잉 ✓</div></div></div>
+<div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+<div id="tap"></div>
+<div class="heart" id="h1" style="left:760px;top:1020px">♥</div><div class="heart" id="h2" style="left:870px;top:980px">♥</div><div class="heart" id="h3" style="left:620px;top:1000px">♥</div>
+<div class="cap sm" id="c0">주 <span class="y">1번</span> 몰아서 해도,</div>
+<div class="cap sm" id="c1">주 <span class="y">3번</span> 나눠 해도,</div>
+<div class="cap sm" id="c2">근육 차이 <span class="y">거의 없었어요</span></div>
+<div class="cap sm" id="c3">운동량 <span class="y">똑같이</span> 맞춘</div>
+<div class="cap sm" id="c4">시험 <span class="y">16개</span>,</div>
+<div class="cap sm" id="c5"><span class="y">380명</span> 분석이에요</div>
+<div class="cap sm" id="c6">갈린 건 횟수가 아니라</div>
+<div class="cap sm" id="c7">일주일 <span class="y">총 세트</span></div>
+<div class="cap sm" id="c8">세트 많을수록 <span class="y">근육도 더</span></div>
+<div class="cap sm" id="c9">하체 <span class="y">9세트</span>라면</div>
+<div class="cap sm" id="c10"><span class="y">토요일</span> 하루에 다 해도</div>
+<div class="cap sm" id="c11"><span class="y">월·수·금</span> 3세트씩도</div>
+<div class="cap sm" id="c12">아직 <span class="y">심사 전</span> 논문이라</div>
+<div class="cap sm" id="c13">확실하진 않아요</div>
+<div class="cap sm" id="c14"><span class="y">2주에 1번</span>으로 줄이면</div>
+<div class="cap sm" id="c15">허벅지 근육이 <span class="y">줄었어요</span></div>
+<div class="cap sm" id="c16">바쁜 주도 <span class="y">주 1번</span>은 지키고</div>
+<div class="cap sm" id="c17"><span class="y">세트 수</span>부터 정하세요</div>
+<div class="cap sm endc" id="c18">운동 근거, <span class="y">매일</span> 하나씩</div>
+<div class="cap sm endc" id="c19">놓치기 싫으면</div>
+<div class="cap sm endc" id="c20">지금 <span class="y">프로필</span> 눌러서 <span class="y">팔로우</span>!</div>
+<audio id="voice" src="https://pypl4325.github.io/anon-media/out/v074/r1/voice.mp3" data-start="0" data-duration="46.4" data-volume="1"></audio>
+<audio id="bgm" src="https://pypl4325.github.io/anon-media/bank/bgm-series.mp3" data-start="0" data-duration="46.4" data-volume="0.16"></audio>
+</main><script>
+const tl=gsap.timeline({paused:true});
+const S=[[0, 0, 3.68], [1, 3.68, 5.84], [2, 5.84, 9.52], [3, 9.52, 12.08], [4, 12.08, 15.76], [5, 15.76, 18.64], [6, 18.64, 21.04], [7, 21.04, 26.08], [8, 26.08, 29.6], [9, 29.6, 34.4], [10, 34.4, 39.44], [11, 39.44, 46.4]];
+S.forEach(([i,a,b])=>{
+  const id='#s'+i, dir=i%2?1:-1;
+  tl.set(id,{opacity:1},a);
+  if(document.querySelector(id+' img')){
+  tl.fromTo(id+' img',{scale:1.18,xPercent:0},{scale:1.04,duration:0.35,ease:'power3.out'},a);
+  tl.to(id+' img',{scale:1.12,xPercent:dir*2,duration:Math.max(0.1,b-a-0.35),ease:'none'},a+0.35);}
+  if(i<S.length-1) tl.set(id,{opacity:0},b);
+});
+const C=[[0, 0, 1.96], [1, 1.96, 3.68], [2, 3.68, 5.84], [3, 5.84, 8.08], [4, 8.08, 9.52], [5, 9.52, 12.08], [6, 12.08, 13.68], [7, 13.68, 15.76], [8, 15.76, 18.64], [9, 18.64, 21.04], [10, 21.04, 23.2], [11, 23.2, 26.08], [12, 26.08, 28.12], [13, 28.12, 29.6], [14, 29.6, 32.32], [15, 32.32, 34.4], [16, 34.4, 37.04], [17, 37.04, 39.44], [18, 39.44, 42.32], [19, 42.32, 43.44], [20, 43.44, 46.4]];
+C.forEach(([i,a,b],k)=>{
+  const el='#c'+i;
+  if(k===0) tl.set(el,{autoAlpha:1,scale:1},0); else tl.fromTo(el,{autoAlpha:0,scale:0.8,y:20},{autoAlpha:1,scale:1,y:0,duration:0.14,ease:'back.out(2.5)'},a);
+  if(k<C.length-1) tl.set(el,{autoAlpha:0},b);
+});
+tl.set('#hook',{autoAlpha:1},0).to('#hook',{scale:1.06,duration:0.25,yoyo:true,repeat:1},0.3).to('#hook',{autoAlpha:0,duration:0.2},3.68);
+tl.fromTo('#vs',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:0.3,ease:'back.out(1.8)'},0.5).set('#vs',{autoAlpha:0},3.68);
+tl.fromTo('#vs div:first-child',{scale:1},{scale:1.06,duration:0.2,yoyo:true,repeat:1,immediateRender:false},0.72);
+tl.fromTo('#vs div.on',{scale:1},{scale:1.06,duration:0.2,yoyo:true,repeat:1,immediateRender:false},2.16);
+tl.fromTo('#n1',{autoAlpha:0,scale:2.2},{autoAlpha:1,scale:1,duration:0.3,ease:'power4.out'},8.08).set('#n1',{autoAlpha:0},9.52);
+tl.fromTo('#n2',{autoAlpha:0,scale:2.2},{autoAlpha:1,scale:1,duration:0.3,ease:'power4.out'},9.52).set('#n2',{autoAlpha:0},12.08);
+tl.to('#cool',{opacity:1,duration:0.4},12.08).set('#cool',{opacity:0},15.76);
+tl.fromTo('#sw div.x',{autoAlpha:0,x:-80},{autoAlpha:1,x:0,duration:0.3,ease:'back.out(1.6)'},12.4);
+tl.set('#sw',{autoAlpha:1},12.4);
+tl.fromTo('#sw div.o',{autoAlpha:0,scale:0.6},{autoAlpha:1,scale:1,duration:0.3,ease:'back.out(2)'},13.68).set('#sw',{autoAlpha:0},15.76);
+tl.set('#bars',{autoAlpha:1},15.9).fromTo('#bars .bar',{scaleY:0},{scaleY:1,duration:0.6,stagger:0.5,ease:'power3.out'},15.9).set('#bars',{autoAlpha:0},18.64);
+tl.fromTo('#n3',{autoAlpha:0,scale:2.2},{autoAlpha:1,scale:1,duration:0.3,ease:'power4.out'},19.4).set('#n3',{autoAlpha:0},21.04);
+tl.fromTo('#cal1',{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:0.3,ease:'back.out(1.6)'},21.04).set('#cal1',{autoAlpha:0},23.2);
+tl.fromTo('#cal2',{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:0.3,ease:'back.out(1.6)'},23.2).set('#cal2',{autoAlpha:0},26.08);
+tl.fromTo('#cal2 .on',{scale:0.6},{scale:1,duration:0.25,stagger:0.3,ease:'back.out(2.5)',immediateRender:false},23.3);
+tl.fromTo('#stamp',{autoAlpha:0,scale:2.5},{autoAlpha:1,scale:1,duration:0.25,ease:'power4.out'},26.9).set('#stamp',{autoAlpha:0},29.6);
+tl.fromTo('#n4',{autoAlpha:0,scale:2.2},{autoAlpha:1,scale:1,duration:0.3,ease:'power4.out'},32.32).set('#n4',{autoAlpha:0},34.4);
+tl.fromTo('#obs',{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:0.3,ease:'back.out(1.6)'},34.6).set('#obs',{autoAlpha:0},39.44);
+tl.fromTo('#share',{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:0.3},39.44).set('#share',{autoAlpha:0},42.32);
+tl.fromTo('#next',{autoAlpha:0,y:-60},{autoAlpha:1,y:0,duration:0.35,ease:'back.out(1.8)'},39.6);
+const E=42.32;
+tl.to('#next',{y:-200,scale:0.8,duration:0.4,ease:'power2.inOut'},E);
+tl.fromTo('#prof',{autoAlpha:0,y:140,scale:0.8},{autoAlpha:1,y:0,scale:1,duration:0.4,ease:'back.out(1.8)'},E);
+tl.set('#tap',{x:560,y:1500,scale:1},E+0.5).to('#tap',{autoAlpha:1,duration:0.15},E+0.5);
+tl.to('#tap',{x:150,y:788,duration:0.45,ease:'power2.out'},E+0.6);
+tl.to('#tap',{scale:0.75,duration:0.12,yoyo:true,repeat:1},E+1.3);
+tl.set('#r1',{x:150,y:788,scale:0.6,autoAlpha:1},E+1.35).to('#r1',{scale:2.2,autoAlpha:0,duration:0.5,ease:'power2.out'},E+1.35);
+tl.to('#prof .av',{scale:1.08,duration:0.12,yoyo:true,repeat:1},E+1.35);
+tl.to('#tap',{x:465,y:983,duration:0.45,ease:'power2.inOut'},E+1.8);
+tl.to('#prof .fbtn',{scale:1.06,duration:0.25,yoyo:true,repeat:1,ease:'sine.inOut'},E+1.8);
+tl.to('#tap',{scale:0.75,duration:0.12,yoyo:true,repeat:1},E+2.4);
+tl.set('#r2',{x:465,y:983,scale:0.6,autoAlpha:1},E+2.45).to('#r2',{scale:2.6,autoAlpha:0,duration:0.55,ease:'power2.out'},E+2.45);
+tl.to('#prof .fbtn .on',{autoAlpha:1,duration:0.12},E+2.5);
+[['#h1',E+2.55],['#h2',E+2.7],['#h3',E+2.85]].forEach(([h,t])=>tl.fromTo(h,{autoAlpha:0,y:0,scale:0.5},{autoAlpha:1,y:-160,scale:1.2,duration:0.6,ease:'power2.out'},t).to(h,{autoAlpha:0,duration:0.3},t+0.6));
+tl.to('#tap',{autoAlpha:0,duration:0.25},E+3.5);
+tl.set({},{},46.4);
+window.__timelines=window.__timelines||{};
+window.__timelines.r074=tl;
+</script>
+</body></html>
